@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Felipe Rosa — Motion Design & Edição de Vídeo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090909;--panel:#111;--line:#292929;--muted:#929292;--white:#f4f2ed;--lime:#d6ff3f;--mono:'DM Mono',monospace;--sans:'Manrope',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+header{height:78px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909eF;backdrop-filter:blur(16px);z-index:20}
+.logo{font-weight:800;letter-spacing:-1.5px;font-size:19px}.logo span{color:var(--lime)}nav{display:flex;gap:30px}nav a,.hire,.eyebrow,.mono{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}nav a{color:#aaa;transition:.2s}nav a:hover,nav a.active{color:var(--lime)}.hire{border:1px solid #555;padding:12px 17px;border-radius:2px;transition:.2s}.hire:hover{background:var(--lime);border-color:var(--lime);color:#090909}
+.hero{min-height:calc(100vh - 78px);padding:11vh 8vw 7vh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:55vw;height:55vw;right:-12vw;top:4%;border:1px solid #222;border-radius:50%;box-shadow:0 0 0 6vw #ffffff03,0 0 0 12vw #ffffff02;pointer-events:none}
+.eyebrow{color:var(--lime);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:26px;height:1px;background:var(--lime)}
+.hero h1{font-size:clamp(76px,15vw,220px);line-height:.78;letter-spacing:-.095em;margin:50px 0 30px;font-weight:800;position:relative;z-index:1}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px #777;margin-left:14vw}.hero-bottom{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1}.hero-role{font-size:clamp(18px,2.3vw,30px);font-weight:500;letter-spacing:-1px}.availability{margin-top:16px;color:var(--muted);font:11px var(--mono)}.stats{display:flex;gap:clamp(25px,5vw,75px)}.stat strong{display:block;font-size:36px;letter-spacing:-2px}.stat small{font:10px var(--mono);color:var(--muted);text-transform:uppercase}
+.scroll{position:absolute;bottom:32px;left:50%;font:10px var(--mono);color:#777;letter-spacing:.2em;transform:translateX(-50%);writing-mode:vertical-rl}
+section{padding:120px 8vw;border-top:1px solid var(--line)}.section-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:65px}.section-no{font:12px var(--mono);color:var(--lime)}h2{font-size:clamp(42px,7vw,92px);line-height:.95;letter-spacing:-.075em;margin:0;font-weight:700}h2 em{font-style:normal;color:#777}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}.intro-title{font-size:clamp(34px,5.4vw,72px);line-height:.98;letter-spacing:-.07em;font-weight:800}.intro-title span{color:var(--lime)}.intro-copy{max-width:480px;color:#aaa;font-size:16px;line-height:1.9}.quote{border-left:1px solid var(--lime);padding:4px 0 4px 20px;color:#eee;margin-top:40px;font-size:15px}.tools{margin-top:90px}.tools-label{font:11px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:20px}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.tool{padding:26px 0;border-bottom:1px solid var(--line)}.tool b{font-size:20px;letter-spacing:-.6px}.tool span{display:block;color:var(--muted);font:10px var(--mono);margin-top:8px;text-transform:uppercase}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap;color:#777;font:12px var(--mono);letter-spacing:.08em}.marquee div{display:inline-block;animation:move 28s linear infinite}.marquee i{font-style:normal;color:var(--lime);padding:0 24px}@keyframes move{to{transform:translateX(-50%)}}
+.work-section{padding-top:110px}.work-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}.work-head p{font:11px var(--mono);color:var(--muted)}.project-list{border-top:1px solid var(--line)}.project{display:grid;grid-template-columns:70px 1fr auto;gap:25px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line);transition:.25s}.project:hover{padding-left:14px;color:var(--lime)}.project .num{font:12px var(--mono);color:var(--lime)}.project h3{font-size:clamp(26px,4vw,54px);letter-spacing:-.06em;margin:0;font-weight:600}.project .count{font:11px var(--mono);color:var(--muted);text-transform:uppercase}.client-line{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0 95px}.client{font:10px var(--mono);color:#aaa;border:1px solid #333;padding:9px 12px}.client b{color:var(--white);font-weight:500}
+.feature{margin-top:110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}.feature-copy .eyebrow{margin-bottom:22px}.feature-copy h3{font-size:clamp(34px,5vw,66px);letter-spacing:-.07em;line-height:.98;margin:0 0 24px}.feature-copy p{color:#999;line-height:1.85;font-size:14px}.visual{min-height:380px;border:1px solid #333;background:radial-gradient(ellipse at 60% 40%,#333 0%,#171717 35%,#0d0d0d 72%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual:before,.visual:after{content:"";position:absolute;border:1px solid #555;border-radius:50%;width:55%;aspect-ratio:1;transform:rotate(-25deg) scaleY(.4)}.visual:after{width:75%;border-color:#444;transform:rotate(35deg) scaleY(.4)}.visual-word{font-size:clamp(45px,8vw,110px);font-weight:800;letter-spacing:-.09em;z-index:1;text-shadow:0 15px 40px #000}.visual-word span{color:var(--lime)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}.tile{aspect-ratio:16/9;background:linear-gradient(135deg,#222,#101010);border:1px solid #303030;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.tile:nth-child(2){background:linear-gradient(135deg,#1b2116,#10110d)}.tile:nth-child(3){background:linear-gradient(135deg,#171b22,#101010)}.tile:nth-child(4){background:linear-gradient(135deg,#282018,#111)}.tile:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff12}.tile span{font:11px var(--mono);color:#888;z-index:1;text-transform:uppercase;letter-spacing:.15em}.tile small{position:absolute;bottom:20px;left:22px;color:#aaa;font:10px var(--mono);z-index:2}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:45px}.reel{aspect-ratio:9/16;background:linear-gradient(145deg,#292929,#111);border:1px solid #333;display:flex;align-items:center;justify-content:center;position:relative}.reel:before{content:"▶";font-size:23px;color:var(--lime);border:1px solid #777;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;padding-left:4px}.reel span{position:absolute;bottom:18px;left:15px;font:10px var(--mono);color:#aaa}
+.contact{padding:130px 8vw 70px;background:var(--lime);color:#090909;border:0}.contact .eyebrow{color:#111}.contact .eyebrow:before{background:#111}.contact h2{font-size:clamp(54px,10vw,140px);max-width:1000px;margin:35px 0 50px}.contact-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1115;padding-top:25px}.contact a{font:12px var(--mono);border-bottom:1px solid #111;padding-bottom:7px}.contact a:hover{opacity:.55}.footer{padding:24px 8vw;display:flex;justify-content:space-between;color:#777;font:10px var(--mono);text-transform:uppercase}
+@media(max-width:760px){header{height:66px;padding:0 5vw}nav{gap:13px}nav a{font-size:9px}nav a:nth-child(2),nav a:nth-child(4){display:none}.hire{font-size:9px;padding:10px}.hero{padding:12vh 6vw 10vh;min-height:85vh}.hero h1{font-size:21vw}.hero-bottom{display:block}.stats{margin-top:42px}.stat strong{font-size:29px}.scroll{display:none}section{padding:85px 6vw}.section-top{margin-bottom:40px}.intro-grid,.feature{grid-template-columns:1fr;gap:30px}.tool-grid{grid-template-columns:1fr 1fr}.work-head{display:block}.work-head p{margin-top:20px}.project{grid-template-columns:35px 1fr;gap:14px;padding:25px 0}.project .count{grid-column:2}.client-line{margin:18px 0 0 49px}.visual{min-height:270px}.gallery{gap:8px}.reels{grid-template-columns:repeat(2,1fr)}.reel{max-height:300px}.contact{padding:90px 6vw 55px}.contact-row,.footer{gap:20px;flex-wrap:wrap}.footer{padding:22px 6vw}}
+@media(max-width:420px){nav{gap:10px}nav a{font-size:8px}.logo{font-size:16px}.stats{gap:22px}.stat strong{font-size:25px}.gallery{grid-template-columns:1fr}.tool b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header>
+  <a class="logo" href="#top">Felipe<span>.</span>Rosa</a>
+  <nav>
+    <a href="#sobre">Sobre</a><a href="#infographics">Infographics</a><a href="#edicoes">Edições</a><a href="#motion3d">Motion 3D</a><a href="#reels">Reels</a>
+  </nav>
+  <a class="hire" href="#contratar">Contratar ↗</a>
+</header>
+<main id="top">
+<section class="hero" style="border:0">
+  <div>
+    <div class="eyebrow">Motion Design & Edição de Vídeo</div>
+    <h1>Felipe<span>Rosa</span></h1>
+  </div>
+  <div class="hero-bottom">
+    <div><div class="hero-role">Motion Designer & Video Editor</div><div class="availability">● Disponível para projetos · Brasil · 2026</div></div>
+    <div class="stats"><div class="stat"><strong>20</strong><small>Anos</small></div><div class="stat"><strong>25+</strong><small>Projetos</small></div><div class="stat"><strong>BR</strong><small>Brasil</small></div></div>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+<section id="sobre">
+  <div class="section-top"><span class="section-no">01 / SOBRE</span><span class="eyebrow">Quem sou eu</span></div>
+  <div class="intro-grid">
+    <div class="intro-title">OLÁ,<br>ME CHAMO<br><span>FELIPE ROSA</span></div>
+    <div><p class="intro-copy">Sou editor de vídeo e Motion Designer com 20 anos de idade e domino as principais ferramentas do mercado audiovisual.</p><div class="quote">“Agora que já me apresentei, está na hora de mostrar um pouco do meu trabalho.”</div></div>
+  </div>
+  <div class="tools"><div class="tools-label">Ferramentas que domino</div><div class="tool-grid"><div class="tool"><b>Premiere Pro</b><span>Edição</span></div><div class="tool"><b>After Effects</b><span>Motion Design</span></div><div class="tool"><b>Blender</b><span>3D Motion</span></div></div></div>
+</section>
+<div class="marquee"><div>Motion Design <i>✦</i> Edição de Vídeo <i>✦</i> Color Grading <i>✦</i> After Effects <i>✦</i> Premiere Pro <i>✦</i> Blender <i>✦</i> Felipe Rosa <i>✦</i> Motion Design <i>✦</i> Edição de Vídeo <i>✦</i> Color Grading <i>✦</i> After Effects <i>✦</i> Premiere Pro <i>✦</i> Blender <i>✦</i> Felipe Rosa <i>✦</i></div></div>
+<section class="work-section" id="infographics">
+  <div class="work-head"><div><span class="section-no">02 / PORTFÓLIO</span><h2>Infographics <em>&</em><br>Motion Design</h2></div><p>4 PROJETOS</p></div>
+  <div class="project-list"><a class="project" href="#contato"><span class="num">01</span><h3>Pythonando</h3><span class="count">3 vídeos ↗</span></a><a class="project" href="#contato"><span class="num">02</span><h3>Bolt</h3><span class="count">2 vídeos ↗</span></a></div>
+  <div class="gallery"><div class="tile"><span>Motion Graphics / 01</span><small>PYTHONANDO</small></div><div class="tile"><span>Visual Storytelling / 02</span><small>BOLT</small></div></div>
+</section>
+<section class="work-section" id="edicoes">
+  <div class="work-head"><div><span class="section-no">03 / PORTFÓLIO</span><h2>Edições</h2></div><p>11 PROJETOS</p></div>
+  <div class="project-list"><a class="project" href="#contato"><span class="num">01</span><h3>Mano Deyvin</h3><span class="count">9 vídeos ↗</span></a><a class="project" href="#contato"><span class="num">02</span><h3>Daniel Limae</h3><span class="count">2 vídeos ↗</span></a><a class="project" href="#contato"><span class="num">03</span><h3>Novo Programador</h3><span class="count">2 vídeos ↗</span></a></div>
+</section>
+<section class="work-section" id="motion3d">
+  <div class="work-head"><div><span class="section-no">04 / PORTFÓLIO</span><h2>Motion <em>3D</em></h2></div><p>COMPOSIÇÃO AVANÇADA</p></div>
+  <div class="feature"><div class="feature-copy"><div class="eyebrow">03 — Composição Avançada</div><h3>Além do<br>convencional.</h3><p>Composições como essas que mostrarei abaixo são extremamente complexas de se fazer e normalmente apenas se vê em grandes empresas — como por exemplo o canal do MrBeast — por se tratar de algo bem raro de se encontrar no mercado, mas aqui estão alguns de meus trabalhos com esse tipo de composição:</p></div><div class="visual"><div class="visual-word">3D<span>.</span></div></div></div>
+  <div class="work-head" style="margin-top:100px"><div><span class="section-no">03</span><h2>Composições</h2></div><p>4 PROJETOS</p></div>
+  <div class="gallery"><div class="tile"><span>Advanced Compositing</span><small>PROJECT 01</small></div><div class="tile"><span>3D Motion Design</span><small>PROJECT 02</small></div><div class="tile"><span>Visual Effects</span><small>PROJECT 03</small></div><div class="tile"><span>Creative Direction</span><small>PROJECT 04</small></div></div>
+</section>
+<section class="work-section" id="reels">
+  <div class="work-head"><div><span class="section-no">05 / SOCIAL</span><h2>Reels</h2></div><p>4 REELS</p></div>
+  <div class="reels"><div class="reel"><span>REEL 01</span></div><div class="reel"><span>REEL 02</span></div><div class="reel"><span>REEL 03</span></div><div class="reel"><span>REEL 04</span></div></div>
+</section>
+<section class="contact" id="contratar">
+  <div class="eyebrow">Vamos trabalhar juntos?</div><h2>Tem um projeto<br>em mente<span>?</span></h2>
+  <div class="contact-row"><span class="mono">DISPONÍVEL PARA NOVOS PROJETOS · BRASIL</span><a href="mailto:feliperosaah@gmail.com">ENTRE EM CONTATO ↗</a></div>
+</section>
+</main>
+<footer class="footer"><span>© 2026 Felipe Rosa Motion Design</span><span>Brasil · Feito com intenção.</span></footer>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
